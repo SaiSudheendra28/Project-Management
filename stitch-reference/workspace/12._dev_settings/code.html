@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — MindfulAI Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0D0E10',
+        'accent-blue': '#0D0E10',
+        'brand-blue': '#2563EB',
+        'app-background': '#ECEEEF',
+        'primary': '#0D0E10',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27292D',
+        'primary-container': '#F2F3F5',
+        'on-primary-container': '#0D0E10',
+        'secondary': '#1F2124',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECEEEF',
+        'on-secondary-container': '#0D0E10',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D0E10',
+        'surface-subtle': '#F5F6F8',
+        'surface-muted': '#E8EAED',
+        'on-surface-muted': '#55585E',
+        'on-surface-subtle': '#686B72',
+        'outline': '#E2E4E8',
+        'outline-strong': '#C7CAD0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#27292D',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECEEEF',
+        'on-info-container': '#0D0E10',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-app-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-gradient-to-br from-surface-subtle via-app-background to-surface-muted relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[250px] shrink-0 bg-surface/70 backdrop-blur-xl text-on-surface hidden lg:flex flex-col justify-between min-h-[1024px] border-r border-outline/80 shadow-sm" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline">
+          <div class="w-8 h-8 rounded bg-brand-blue text-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-on-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2"></circle>
+              <circle cx="12" cy="18.5" r="2"></circle>
+              <circle cx="5.5" cy="12" r="2"></circle>
+              <circle cx="18.5" cy="12" r="2"></circle>
+              <path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-tight">MindfulAI <span class="text-brand-blue">Flow</span></span>
+            <span class="font-label text-label-sm text-on-surface-muted">by MindfulAI</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="../dev-dashboard/DevDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span>Dashboard</span>
+          </a>
+          <a href="../dev-my-tasks/DevMyTasks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i><span>My Tasks</span>
+          </a>
+          <a href="../dev-my-projects/DevMyProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i><span>My Projects</span>
+          </a>
+          <a href="../dev-settings/DevSettings.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="settings" class="w-4 h-4 text-on-primary shrink-0"></i><span>Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline flex flex-col gap-2">
+        <div class="flex items-center gap-3 px-3 py-2 rounded bg-surface-subtle border border-outline">
+          <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md shrink-0">JV</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Jordan Vance</span>
+            <span class="font-label text-label-sm text-on-surface-muted truncate">Developer</span>
+          </div>
+        </div>
+        <button type="button" onclick="alert(&#39;Signed out.&#39;)" class="flex items-center gap-3 px-3 py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg w-full text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i><span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface/70 backdrop-blur-xl border-b border-outline/80 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface"><i data-lucide="menu" class="w-4 h-4"></i></button>
+          <h1 class="font-headline text-headline-sm text-on-surface truncate">Settings</h1>
+        </div>
+        <div class="flex items-center gap-2 p-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">JV</div>
+          <span class="hidden sm:inline font-label text-label-lg text-on-surface">Jordan Vance</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <section>
+          <h2 class="font-headline text-headline-lg text-on-surface">Account Settings</h2>
+          <p class="font-body text-body-md text-on-surface-muted mt-1">Manage your developer profile, password, preferences, and active session.</p>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-6 flex flex-col gap-5">
+          <h3 class="font-headline text-headline-sm text-on-surface">Profile</h3>
+          <form onsubmit="event.preventDefault(); alert(&#39;Profile updated.&#39;);" class="flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">JV</div>
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-md text-on-surface">Avatar</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Visible to Project Managers on task assignments.</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Full Name</span>
+                <input type="text" value="Jordan Vance" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Email</span>
+                <input type="email" value="jordan.vance@mindfulai.io" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+              </label>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">Update Profile</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Account Security -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-6 flex flex-col gap-5">
+          <h3 class="font-headline text-headline-sm text-on-surface">Account Security</h3>
+          <form onsubmit="event.preventDefault(); alert(&#39;Password updated.&#39;);" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">New Password</span>
+                <input type="password" placeholder="Enter new password" autocomplete="new-password" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Confirm Password</span>
+                <input type="password" placeholder="Confirm new password" autocomplete="new-password" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+              </label>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-subtle">Change Password</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Preferences -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-6 flex flex-col gap-4">
+          <h3 class="font-headline text-headline-sm text-on-surface">Preferences</h3>
+          <div class="flex items-center justify-between py-2 border-b border-outline">
+            <div>
+              <p class="font-title text-title-md text-on-surface">Task Assignment Notifications</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Notify me when a Project Manager assigns or updates a task.</p>
+            </div>
+            <input type="checkbox" checked aria-label="Task assignment notifications" class="w-4 h-4 rounded border-outline-strong text-accent-blue focus:ring-accent-blue">
+          </div>
+          <div class="flex items-center justify-between py-2">
+            <div>
+              <p class="font-title text-title-md text-on-surface">Theme Preference</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Choose your default interface appearance.</p>
+            </div>
+            <select aria-label="Theme preference" class="px-3 py-1.5 rounded border border-outline bg-surface text-on-surface font-body text-body-sm">
+              <option selected>Light (Enterprise Default)</option>
+              <option>System</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Session -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-6 flex items-center justify-between gap-4">
+          <div>
+            <h3 class="font-headline text-headline-sm text-on-surface">Session</h3>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Sign out of MindfulAI Flow on this browser.</p>
+          </div>
+          <button type="button" onclick="alert(&#39;Signed out of MindfulAI Flow.&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-outline text-error hover:bg-error-container font-label text-label-lg">
+            <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Logout</span>
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="mobile-nav-drawer" class="m-0 mr-auto h-full max-h-full w-64 bg-primary-navy text-on-primary p-0 backdrop:bg-primary-navy/50">
+    <div class="p-4 flex flex-col gap-2">
+      <div class="flex items-center justify-between pb-3 border-b border-outline">
+        <span class="font-title text-title-md text-on-primary">MindfulAI Flow</span>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <a href="../dev-dashboard/DevDashboard.html" class="px-3 py-2 rounded text-outline-strong">Dashboard</a>
+      <a href="../dev-my-tasks/DevMyTasks.html" class="px-3 py-2 rounded text-outline-strong">My Tasks</a>
+      <a href="../dev-my-projects/DevMyProjects.html" class="px-3 py-2 rounded text-outline-strong">My Projects</a>
+      <a href="../dev-settings/DevSettings.html" class="px-3 py-2 rounded bg-primary-hover text-on-primary">Settings</a>
+    </div>
+  </dialog>
+
+
+</body></html>

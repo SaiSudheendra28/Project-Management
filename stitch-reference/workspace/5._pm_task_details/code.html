@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Details — MindfulAI Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0D0E10',
+        'accent-blue': '#0D0E10',
+        'brand-blue': '#2563EB',
+        'app-background': '#ECEEEF',
+        'primary': '#0D0E10',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27292D',
+        'primary-container': '#F2F3F5',
+        'on-primary-container': '#0D0E10',
+        'secondary': '#1F2124',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECEEEF',
+        'on-secondary-container': '#0D0E10',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D0E10',
+        'surface-subtle': '#F5F6F8',
+        'surface-muted': '#E8EAED',
+        'on-surface-muted': '#55585E',
+        'on-surface-subtle': '#686B72',
+        'outline': '#E2E4E8',
+        'outline-strong': '#C7CAD0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#27292D',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECEEEF',
+        'on-info-container': '#0D0E10',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-app-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-gradient-to-br from-surface-subtle via-app-background to-surface-muted relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[250px] shrink-0 bg-surface/70 backdrop-blur-xl text-on-surface hidden lg:flex flex-col justify-between min-h-[1024px] border-r border-outline/80 shadow-sm" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline">
+          <div class="w-8 h-8 rounded bg-brand-blue text-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-on-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2"></circle>
+              <circle cx="12" cy="18.5" r="2"></circle>
+              <circle cx="5.5" cy="12" r="2"></circle>
+              <circle cx="18.5" cy="12" r="2"></circle>
+              <path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-tight">MindfulAI <span class="text-brand-blue">Flow</span></span>
+            <span class="font-label text-label-sm text-on-surface-muted">by MindfulAI</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="../pm-dashboard/PMDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span>Dashboard</span>
+          </a>
+          <a href="../pm-projects/PMProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i><span>Projects</span>
+          </a>
+          <a href="../pm-tasks/PMTasks.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="check-square" class="w-4 h-4 text-on-primary shrink-0"></i><span>Tasks</span>
+          </a>
+          <a href="../pm-team/PMTeam.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span>Team</span>
+          </a>
+          <a href="../pm-settings/PMSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span>Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline flex flex-col gap-2">
+        <div class="flex items-center gap-3 px-3 py-2 rounded bg-surface-subtle border border-outline">
+          <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Alex Rivera</span>
+            <span class="font-label text-label-sm text-on-surface-muted truncate">Project Manager</span>
+          </div>
+        </div>
+        <button type="button" onclick="alert(&#39;Signed out.&#39;)" class="flex items-center gap-3 px-3 py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg w-full text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i><span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface/70 backdrop-blur-xl border-b border-outline/80 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface"><i data-lucide="menu" class="w-4 h-4"></i></button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-lg text-on-surface-muted truncate">
+            <a href="../pm-tasks/PMTasks.html" class="hover:text-on-surface">Tasks</a>
+            <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+            <span class="text-on-surface truncate">Configure SAML Metadata Parser</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-2 p-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AR</div>
+          <span class="hidden sm:inline font-label text-label-lg text-on-surface">Alex Rivera</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Overdue Alert Banner -->
+        <div role="status" class="bg-error-container border border-error/20 rounded-md px-4 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5 text-on-error-container">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-error shrink-0"></i>
+            <span class="font-label text-label-lg">Overdue Task: Due date (Nov 28, 2026) has passed and status is In Progress.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left: Task Editable Details -->
+          <section class="lg:col-span-2 bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-6 flex flex-col gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-outline">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h2 class="font-headline text-headline-lg text-on-surface">Configure SAML Metadata Parser</h2>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-md">Overdue</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted mt-1">Project: <a href="../pm-project-details/PMProjectDetails.html" class="text-secondary hover:underline">Enterprise SSO Rollout</a></p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="document.getElementById(&#39;modal-delete-task&#39;).showModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-surface border border-outline text-error hover:bg-error-container font-label text-label-lg">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  <span>Delete Task</span>
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert(&#39;Task details updated.&#39;);" class="flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Task Title</span>
+                <input type="text" value="Configure SAML Metadata Parser" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Task Description</span>
+                <textarea rows="4" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">Implement XML schema validation and signature verification for enterprise IdP metadata uploads (Okta, Azure AD, OneLogin). Must reject expired X.509 certificates and log parsing errors to audit stream.</textarea>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Project</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+                    <option selected>Enterprise SSO Rollout</option>
+                    <option>API Rate Limiter v2</option>
+                    <option>Customer Telemetry Pipeline</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Assigned Developer</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+                    <option selected>Jordan Vance</option>
+                    <option>Maya Lin</option>
+                    <option>Devon Brooks</option>
+                    <option>Priya Nair</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Priority</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option selected>High</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Status</span>
+                  <select class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+                    <option>Pending</option>
+                    <option selected>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Due Date</span>
+                  <input type="date" value="2026-11-28" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+                </label>
+              </div>
+
+              <div class="pt-3 border-t border-outline flex justify-end gap-3">
+                <a href="../pm-tasks/PMTasks.html" class="px-4 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-muted">Back to Tasks</a>
+                <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">Edit Task</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right: Metadata Summary -->
+          <aside class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-6 flex flex-col gap-4 h-fit">
+            <h3 class="font-headline text-headline-sm text-on-surface">Task Metadata</h3>
+            <dl class="flex flex-col divide-y divide-outline">
+              <div class="py-3 first:pt-0 flex items-center justify-between">
+                <dt class="font-label text-label-md text-on-surface-muted">Assigned Developer</dt>
+                <dd class="font-title text-title-md text-on-surface">Jordan Vance</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <dt class="font-label text-label-md text-on-surface-muted">Priority</dt>
+                <dd><span class="inline-flex px-2 py-0.5 rounded bg-error-container text-on-error-container font-label text-label-md">High</span></dd>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <dt class="font-label text-label-md text-on-surface-muted">Status</dt>
+                <dd><span class="inline-flex px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">In Progress</span></dd>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <dt class="font-label text-label-md text-on-surface-muted">Created Date</dt>
+                <dd class="font-body text-body-sm text-on-surface tabular-nums">Nov 04, 2026</dd>
+              </div>
+              <div class="py-3 last:pb-0 flex items-center justify-between">
+                <dt class="font-label text-label-md text-on-surface-muted">Due Date</dt>
+                <dd class="font-label text-label-md text-error tabular-nums">Nov 28, 2026</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="modal-delete-task" role="alertdialog" class="w-full max-w-md rounded-lg bg-surface/90 backdrop-blur-xl border border-surface p-0 shadow-2xl backdrop:bg-primary/30 backdrop:backdrop-blur-sm">
+    <header class="px-6 py-4 border-b border-outline"><h2 class="font-headline text-headline-sm text-on-surface">Delete Task?</h2></header>
+    <div class="px-6 py-5"><p class="font-body text-body-md text-on-surface-muted">Permanently delete Configure SAML Metadata Parser?</p></div>
+    <footer class="px-6 py-4 bg-surface-subtle border-t border-outline flex justify-end gap-3">
+      <button type="button" onclick="document.getElementById(&#39;modal-delete-task&#39;).close()" class="px-4 py-2 rounded bg-surface border border-outline font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;modal-delete-task&#39;).close()" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-lg">Delete</button>
+    </footer>
+  </dialog>
+
+  <dialog id="mobile-nav-drawer" class="m-0 mr-auto h-full max-h-full w-64 bg-primary-navy text-on-primary p-0 backdrop:bg-primary-navy/50">
+    <div class="p-4 flex flex-col gap-2">
+      <div class="flex items-center justify-between pb-3 border-b border-outline">
+        <span class="font-title text-title-md text-on-primary">MindfulAI Flow</span>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <a href="../pm-dashboard/PMDashboard.html" class="px-3 py-2 rounded text-outline-strong">Dashboard</a>
+      <a href="../pm-projects/PMProjects.html" class="px-3 py-2 rounded text-outline-strong">Projects</a>
+      <a href="../pm-tasks/PMTasks.html" class="px-3 py-2 rounded bg-primary-hover text-on-primary">Tasks</a>
+      <a href="../pm-team/PMTeam.html" class="px-3 py-2 rounded text-outline-strong">Team</a>
+      <a href="../pm-settings/PMSettings.html" class="px-3 py-2 rounded text-outline-strong">Settings</a>
+    </div>
+  </dialog>
+
+
+</body></html>

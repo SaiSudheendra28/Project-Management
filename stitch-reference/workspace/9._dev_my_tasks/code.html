@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks — MindfulAI Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0D0E10',
+        'accent-blue': '#0D0E10',
+        'brand-blue': '#2563EB',
+        'app-background': '#ECEEEF',
+        'primary': '#0D0E10',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27292D',
+        'primary-container': '#F2F3F5',
+        'on-primary-container': '#0D0E10',
+        'secondary': '#1F2124',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECEEEF',
+        'on-secondary-container': '#0D0E10',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D0E10',
+        'surface-subtle': '#F5F6F8',
+        'surface-muted': '#E8EAED',
+        'on-surface-muted': '#55585E',
+        'on-surface-subtle': '#686B72',
+        'outline': '#E2E4E8',
+        'outline-strong': '#C7CAD0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#27292D',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECEEEF',
+        'on-info-container': '#0D0E10',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-app-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-gradient-to-br from-surface-subtle via-app-background to-surface-muted relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[250px] shrink-0 bg-surface/70 backdrop-blur-xl text-on-surface hidden lg:flex flex-col justify-between min-h-[1024px] border-r border-outline/80 shadow-sm" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline">
+          <div class="w-8 h-8 rounded bg-brand-blue text-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-on-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2"></circle>
+              <circle cx="12" cy="18.5" r="2"></circle>
+              <circle cx="5.5" cy="12" r="2"></circle>
+              <circle cx="18.5" cy="12" r="2"></circle>
+              <path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-tight">MindfulAI <span class="text-brand-blue">Flow</span></span>
+            <span class="font-label text-label-sm text-on-surface-muted">by MindfulAI</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="../dev-dashboard/DevDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span>Dashboard</span>
+          </a>
+          <a href="../dev-my-tasks/DevMyTasks.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="check-square" class="w-4 h-4 text-on-primary shrink-0"></i><span>My Tasks</span>
+          </a>
+          <a href="../dev-my-projects/DevMyProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i><span>My Projects</span>
+          </a>
+          <a href="../dev-settings/DevSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+            <span class="hidden"></span>
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span>Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline flex flex-col gap-2">
+        <div class="flex items-center gap-3 px-3 py-2 rounded bg-surface-subtle border border-outline">
+          <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md shrink-0">JV</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Jordan Vance</span>
+            <span class="font-label text-label-sm text-on-surface-muted truncate">Developer</span>
+          </div>
+        </div>
+        <button type="button" onclick="alert(&#39;Signed out.&#39;)" class="flex items-center gap-3 px-3 py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg w-full text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i><span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface/70 backdrop-blur-xl border-b border-outline/80 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface"><i data-lucide="menu" class="w-4 h-4"></i></button>
+          <h1 class="font-headline text-headline-sm text-on-surface truncate">My Tasks</h1>
+        </div>
+        <div class="flex items-center gap-2 p-1">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">JV</div>
+          <span class="hidden sm:inline font-label text-label-lg text-on-surface">Jordan Vance</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <section>
+          <h2 class="font-headline text-headline-lg text-on-surface">My Tasks</h2>
+          <p class="font-body text-body-md text-on-surface-muted mt-1">View and update the status of tasks assigned to you.</p>
+        </section>
+
+        <!-- Summary Cards (5) -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch">
+          <article class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-muted">Total Tasks</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums">5</p>
+          </article>
+          <article class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-muted">Pending</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums">1</p>
+          </article>
+          <article class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-muted">In Progress</span>
+            <p class="font-headline text-headline-md text-secondary tabular-nums">2</p>
+          </article>
+          <article class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 flex flex-col justify-between gap-1">
+            <span class="font-label text-label-md text-on-surface-muted">Completed</span>
+            <p class="font-headline text-headline-md text-success tabular-nums">2</p>
+          </article>
+          <article class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 flex flex-col justify-between gap-1 col-span-2 sm:col-span-1">
+            <span class="font-label text-label-md text-on-surface-muted">Overdue</span>
+            <p class="font-headline text-headline-md text-error tabular-nums">1</p>
+          </article>
+        </section>
+
+        <!-- Search & Filters -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="relative lg:col-span-2">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="dev-task-search" type="search" oninput="filterDevTasks()" placeholder="Search by task name..." class="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm">
+          </div>
+          <select id="dev-filter-proj" onchange="filterDevTasks()" aria-label="Project filter" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm">
+            <option value="all">All Projects</option>
+            <option value="Enterprise SSO Rollout">Enterprise SSO Rollout</option>
+            <option value="API Rate Limiter v2">API Rate Limiter v2</option>
+            <option value="Customer Telemetry Pipeline">Customer Telemetry Pipeline</option>
+          </select>
+          <select id="dev-filter-status" onchange="filterDevTasks()" aria-label="Status filter" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="dev-filter-priority" onchange="filterDevTasks()" aria-label="Priority filter" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm">
+            <option value="all">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </section>
+
+        <!-- Task Table (No create/delete/reassign) -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle/60 border-b border-outline/70">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Task Name</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Project</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Priority</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Assigned Date</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Due Date</th>
+                  <th scope="col" class="px-4 py-3 text-right font-label text-label-md text-on-surface-muted uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="dev-task-row hover:bg-surface-subtle" data-name="Configure SAML Metadata Parser" data-project="Enterprise SSO Rollout" data-status="In Progress" data-priority="High">
+                  <td class="px-4 py-3.5"><a href="../dev-task-details/DevTaskDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Configure SAML Metadata Parser</a></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">Enterprise SSO Rollout</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2 py-0.5 rounded bg-error-container text-on-error-container font-label text-label-md">High</span></td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">In Progress</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 04, 2026</td>
+                  <td class="px-4 py-3.5 font-label text-label-md text-error tabular-nums">Nov 28, 2026 (Overdue)</td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../dev-task-details/DevTaskDetails.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">View Details</a>
+                      <button type="button" onclick="openStatusModal(&#39;Configure SAML Metadata Parser&#39;, &#39;In Progress&#39;)" class="font-label text-label-md text-secondary hover:underline">Update Status</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dev-task-row hover:bg-surface-subtle" data-name="Implement OIDC Token Refresh" data-project="Enterprise SSO Rollout" data-status="In Progress" data-priority="High">
+                  <td class="px-4 py-3.5"><a href="../dev-task-details/DevTaskDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Implement OIDC Token Refresh</a></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">Enterprise SSO Rollout</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2 py-0.5 rounded bg-error-container text-on-error-container font-label text-label-md">High</span></td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">In Progress</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 18, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">Dec 08, 2026</td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../dev-task-details/DevTaskDetails.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">View Details</a>
+                      <button type="button" onclick="openStatusModal(&#39;Implement OIDC Token Refresh&#39;, &#39;In Progress&#39;)" class="font-label text-label-md text-secondary hover:underline">Update Status</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dev-task-row hover:bg-surface-subtle" data-name="Add Redis Fallback Circuit Breaker" data-project="API Rate Limiter v2" data-status="Pending" data-priority="Medium">
+                  <td class="px-4 py-3.5"><a href="../dev-task-details/DevTaskDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Add Redis Fallback Circuit Breaker</a></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">API Rate Limiter v2</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-md">Medium</span></td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-md">Pending</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 22, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">Dec 14, 2026</td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../dev-task-details/DevTaskDetails.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">View Details</a>
+                      <button type="button" onclick="openStatusModal(&#39;Add Redis Fallback Circuit Breaker&#39;, &#39;Pending&#39;)" class="font-label text-label-md text-secondary hover:underline">Update Status</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dev-task-row hover:bg-surface-subtle" data-name="Verify Tenant Role Claims" data-project="Enterprise SSO Rollout" data-status="Completed" data-priority="Medium">
+                  <td class="px-4 py-3.5"><a href="../dev-task-details/DevTaskDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Verify Tenant Role Claims</a></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">Enterprise SSO Rollout</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-md">Medium</span></td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Completed</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 06, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 20, 2026</td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../dev-task-details/DevTaskDetails.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">View Details</a>
+                      <button type="button" onclick="openStatusModal(&#39;Verify Tenant Role Claims&#39;, &#39;Completed&#39;)" class="font-label text-label-md text-secondary hover:underline">Update Status</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dev-task-row hover:bg-surface-subtle" data-name="Schema Migration for Event Batches" data-project="Customer Telemetry Pipeline" data-status="Completed" data-priority="Low">
+                  <td class="px-4 py-3.5"><a href="../dev-task-details/DevTaskDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Schema Migration for Event Batches</a></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted">Customer Telemetry Pipeline</td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2 py-0.5 rounded bg-surface-muted text-on-surface-muted font-label text-label-md">Low</span></td>
+                  <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Completed</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 17, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums">Nov 27, 2026</td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../dev-task-details/DevTaskDetails.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">View Details</a>
+                      <button type="button" onclick="openStatusModal(&#39;Schema Migration for Event Batches&#39;, &#39;Completed&#39;)" class="font-label text-label-md text-secondary hover:underline">Update Status</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Update Status Modal -->
+  <dialog id="modal-update-status" class="w-full max-w-md rounded-lg bg-surface/90 backdrop-blur-xl border border-surface p-0 shadow-2xl backdrop:bg-primary/30 backdrop:backdrop-blur-sm">
+    <form onsubmit="event.preventDefault(); document.getElementById(&#39;modal-update-status&#39;).close();">
+      <header class="px-6 py-4 border-b border-outline flex items-center justify-between">
+        <h2 class="font-headline text-headline-sm text-on-surface">Update Task Status</h2>
+        <button type="button" onclick="document.getElementById(&#39;modal-update-status&#39;).close()" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </header>
+      <div class="px-6 py-5 flex flex-col gap-4">
+        <p id="status-modal-task-name" class="font-title text-title-md text-on-surface">Task Name</p>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Status</span>
+          <select id="status-modal-select" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </label>
+      </div>
+      <footer class="px-6 py-4 bg-surface-subtle border-t border-outline flex justify-end gap-3">
+        <button type="button" onclick="document.getElementById(&#39;modal-update-status&#39;).close()" class="px-4 py-2 rounded bg-surface border border-outline font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Update Status</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="mobile-nav-drawer" class="m-0 mr-auto h-full max-h-full w-64 bg-primary-navy text-on-primary p-0 backdrop:bg-primary-navy/50">
+    <div class="p-4 flex flex-col gap-2">
+      <div class="flex items-center justify-between pb-3 border-b border-outline">
+        <span class="font-title text-title-md text-on-primary">MindfulAI Flow</span>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <a href="../dev-dashboard/DevDashboard.html" class="px-3 py-2 rounded text-outline-strong">Dashboard</a>
+      <a href="../dev-my-tasks/DevMyTasks.html" class="px-3 py-2 rounded bg-primary-hover text-on-primary">My Tasks</a>
+      <a href="../dev-my-projects/DevMyProjects.html" class="px-3 py-2 rounded text-outline-strong">My Projects</a>
+      <a href="../dev-settings/DevSettings.html" class="px-3 py-2 rounded text-outline-strong">Settings</a>
+    </div>
+  </dialog>
+
+  <script>
+    function openStatusModal(name, currentStatus) {
+      document.getElementById('status-modal-task-name').textContent = name;
+      document.getElementById('status-modal-select').value = currentStatus;
+      document.getElementById('modal-update-status').showModal();
+    }
+    function filterDevTasks() {
+      const q = document.getElementById('dev-task-search').value.toLowerCase();
+      const prj = document.getElementById('dev-filter-proj').value;
+      const st = document.getElementById('dev-filter-status').value;
+      const pri = document.getElementById('dev-filter-priority').value;
+      document.querySelectorAll('.dev-task-row').forEach(row => {
+        const show = row.dataset.name.toLowerCase().includes(q)
+          && (prj === 'all' || row.dataset.project === prj)
+          && (st === 'all' || row.dataset.status === st)
+          && (pri === 'all' || row.dataset.priority === pri);
+        row.classList.toggle('hidden', !show);
+      });
+    }
+  </script>
+
+
+</body></html>

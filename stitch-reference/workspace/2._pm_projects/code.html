@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — MindfulAI Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0D0E10',
+        'accent-blue': '#0D0E10',
+        'brand-blue': '#2563EB',
+        'app-background': '#ECEEEF',
+        'primary': '#0D0E10',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#27292D',
+        'primary-container': '#F2F3F5',
+        'on-primary-container': '#0D0E10',
+        'secondary': '#1F2124',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#ECEEEF',
+        'on-secondary-container': '#0D0E10',
+        'surface': '#FFFFFF',
+        'on-surface': '#0D0E10',
+        'surface-subtle': '#F5F6F8',
+        'surface-muted': '#E8EAED',
+        'on-surface-muted': '#55585E',
+        'on-surface-subtle': '#686B72',
+        'outline': '#E2E4E8',
+        'outline-strong': '#C7CAD0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'info': '#27292D',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECEEEF',
+        'on-info-container': '#0D0E10',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-app-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-gradient-to-br from-surface-subtle via-app-background to-surface-muted relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (Desktop) -->
+    <aside class="w-[250px] shrink-0 bg-surface/70 backdrop-blur-xl text-on-surface hidden lg:flex flex-col justify-between min-h-[1024px] border-r border-outline/80 shadow-sm" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-outline">
+          <div class="w-8 h-8 rounded bg-brand-blue text-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-on-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2"></circle>
+              <circle cx="12" cy="18.5" r="2"></circle>
+              <circle cx="5.5" cy="12" r="2"></circle>
+              <circle cx="18.5" cy="12" r="2"></circle>
+              <path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface leading-tight">MindfulAI <span class="text-brand-blue">Flow</span></span>
+            <span class="font-label text-label-sm text-on-surface-muted">by MindfulAI</span>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="../pm-dashboard/PMDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change">
+            <span class="hidden" aria-hidden="true"></span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="../pm-projects/PMProjects.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="hidden" aria-hidden="true"></span>
+            <i data-lucide="folder-kanban" class="w-4 h-4 text-on-primary shrink-0" aria-hidden="true"></i>
+            <span>Projects</span>
+          </a>
+          <a href="../pm-tasks/PMTasks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change">
+            <span class="hidden" aria-hidden="true"></span>
+            <i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Tasks</span>
+          </a>
+          <a href="../pm-team/PMTeam.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change">
+            <span class="hidden" aria-hidden="true"></span>
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Team</span>
+          </a>
+          <a href="../pm-settings/PMSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change">
+            <span class="hidden" aria-hidden="true"></span>
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-outline flex flex-col gap-2">
+        <div class="flex items-center gap-3 px-3 py-2 rounded bg-surface-subtle border border-outline">
+          <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Alex Rivera</span>
+            <span class="font-label text-label-sm text-on-surface-muted truncate">Project Manager</span>
+          </div>
+        </div>
+        <button type="button" onclick="alert(&#39;Signed out of MindfulAI Flow.&#39;)" class="flex items-center gap-3 px-3 py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change w-full text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="h-16 bg-surface/70 backdrop-blur-xl border-b border-outline/80 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface truncate">Projects</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden md:flex items-center w-64">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-subtle absolute left-3 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" placeholder="Search projects or tasks..." aria-label="Global search" class="w-full pl-9 pr-4 py-1.5 rounded-full border border-outline bg-surface-subtle text-on-surface font-body text-body-sm placeholder:text-on-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:bg-surface focus:border-accent-blue focus:ring-1 focus:ring-accent-blue">
+          </div>
+          <div class="relative">
+            <button type="button" onclick="document.getElementById(&#39;user-menu-dropdown&#39;).classList.toggle(&#39;hidden&#39;)" class="flex items-center gap-2 p-1 rounded hover:bg-surface-subtle">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AR</div>
+              <span class="hidden sm:inline font-label text-label-lg text-on-surface">Alex Rivera</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+            </button>
+            <div id="user-menu-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md shadow-lg py-1 z-30">
+              <a href="../pm-settings/PMSettings.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-on-surface hover:bg-surface-subtle">Profile &amp; Settings</a>
+              <div class="my-1 border-t border-outline"></div>
+              <button type="button" onclick="alert(&#39;Signed out.&#39;)" class="w-full flex items-center gap-2 px-3 py-2 font-body text-body-sm text-error hover:bg-error-container text-left">Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Page Heading & Primary Action -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface">Projects</h2>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Manage active initiatives, delivery timelines, and task completion progress.</p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;modal-create-project&#39;).showModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change self-start sm:self-auto">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Project</span>
+          </button>
+        </section>
+
+        <!-- Project Summary Cards -->
+        <section aria-label="Project summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface-muted">Total Projects</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface-muted">Active Projects</span>
+            <p class="font-headline text-headline-lg text-secondary tabular-nums">3</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface-muted">Completed Projects</span>
+            <p class="font-headline text-headline-lg text-success tabular-nums">1</p>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface-muted">Projects with Overdue Tasks</span>
+            <p class="font-headline text-headline-lg text-error tabular-nums">2</p>
+          </article>
+        </section>
+
+        <!-- Filter & Search Toolbar -->
+        <section class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-0">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="project-search" type="search" oninput="filterProjects()" placeholder="Search by project name..." aria-label="Search by project name" class="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue focus:ring-1 focus:ring-accent-blue">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="status-filter" onchange="filterProjects()" aria-label="Filter by status" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select id="due-filter" onchange="filterProjects()" aria-label="Filter by due date" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+              <option value="all">All Due Dates</option>
+              <option value="this-month">Due This Month</option>
+              <option value="next-month">Due Next Month</option>
+            </select>
+            <select id="sort-select" onchange="filterProjects()" aria-label="Sort projects" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+              <option value="due-asc">Sort: Due Date (Earliest)</option>
+              <option value="progress-desc">Sort: Progress (High-Low)</option>
+              <option value="name-asc">Sort: Name (A-Z)</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Project Listing Table -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface/75 backdrop-blur-md border border-surface shadow-sm rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle/60 border-b border-outline/70">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Project Name</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Description</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Start Date</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Due Date</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Total Tasks</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Completed Tasks</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Progress</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-4 py-3 text-right font-label text-label-md text-on-surface-muted uppercase tracking-wider">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projects-tbody" class="divide-y divide-outline">
+                <tr class="project-row hover:bg-surface-subtle transition-colors duration-state-change" data-name="Enterprise SSO Rollout" data-status="Active" data-due="this-month" data-progress="50">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <a href="../pm-project-details/PMProjectDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Enterprise SSO Rollout</a>
+                  </td>
+                  <td class="px-4 py-3.5 max-w-xs">
+                    <p class="font-body text-body-sm text-on-surface-muted line-clamp-1">SAML 2.0 and OIDC enterprise single sign-on integration.</p>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">Nov 02, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap">Dec 18, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">6</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">3</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2 min-w-24">
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-accent-blue rounded-full" style="width: 50%;"></div></div>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">50%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">Active</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <a href="../pm-project-details/PMProjectDetails.html" aria-label="View details" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></a>
+                      <button type="button" onclick="openEditProject(&#39;Enterprise SSO Rollout&#39;, &#39;SAML 2.0 and OIDC enterprise single sign-on integration with role mapping.&#39;, &#39;2026-11-02&#39;, &#39;2026-12-18&#39;)" aria-label="Edit project" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i></button>
+                      <button type="button" onclick="document.getElementById(&#39;modal-delete-project&#39;).showModal()" aria-label="Delete project" class="w-8 h-8 rounded text-on-surface-muted hover:text-error hover:bg-error-container inline-flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="project-row hover:bg-surface-subtle transition-colors duration-state-change" data-name="API Rate Limiter v2" data-status="Active" data-due="this-month" data-progress="40">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <a href="../pm-project-details/PMProjectDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">API Rate Limiter v2</a>
+                  </td>
+                  <td class="px-4 py-3.5 max-w-xs">
+                    <p class="font-body text-body-sm text-on-surface-muted line-clamp-1">Distributed Redis token-bucket rate limiting across endpoints.</p>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">Nov 10, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap">Dec 22, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">5</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">2</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2 min-w-24">
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-accent-blue rounded-full" style="width: 40%;"></div></div>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">40%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">Active</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <a href="../pm-project-details/PMProjectDetails.html" aria-label="View details" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></a>
+                      <button type="button" onclick="openEditProject(&#39;API Rate Limiter v2&#39;, &#39;Distributed Redis token-bucket rate limiting across public gateway endpoints.&#39;, &#39;2026-11-10&#39;, &#39;2026-12-22&#39;)" aria-label="Edit project" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i></button>
+                      <button type="button" onclick="document.getElementById(&#39;modal-delete-project&#39;).showModal()" aria-label="Delete project" class="w-8 h-8 rounded text-on-surface-muted hover:text-error hover:bg-error-container inline-flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="project-row hover:bg-surface-subtle transition-colors duration-state-change" data-name="Customer Telemetry Pipeline" data-status="Active" data-due="next-month" data-progress="50">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <a href="../pm-project-details/PMProjectDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Customer Telemetry Pipeline</a>
+                  </td>
+                  <td class="px-4 py-3.5 max-w-xs">
+                    <p class="font-body text-body-sm text-on-surface-muted line-clamp-1">Real-time event ingestion and aggregation worker for usage metrics.</p>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">Nov 16, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap">Jan 09, 2027</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">4</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">2</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2 min-w-24">
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-accent-blue rounded-full" style="width: 50%;"></div></div>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">50%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">Active</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <a href="../pm-project-details/PMProjectDetails.html" aria-label="View details" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></a>
+                      <button type="button" onclick="openEditProject(&#39;Customer Telemetry Pipeline&#39;, &#39;Real-time event ingestion and aggregation worker for workspace usage metrics.&#39;, &#39;2026-11-16&#39;, &#39;2027-01-09&#39;)" aria-label="Edit project" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i></button>
+                      <button type="button" onclick="document.getElementById(&#39;modal-delete-project&#39;).showModal()" aria-label="Delete project" class="w-8 h-8 rounded text-on-surface-muted hover:text-error hover:bg-error-container inline-flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="project-row hover:bg-surface-subtle transition-colors duration-state-change" data-name="Billing Webhook Engine" data-status="Completed" data-due="all" data-progress="100">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <a href="../pm-project-details/PMProjectDetails.html" class="font-title text-title-md text-on-surface hover:text-secondary">Billing Webhook Engine</a>
+                  </td>
+                  <td class="px-4 py-3.5 max-w-xs">
+                    <p class="font-body text-body-sm text-on-surface-muted line-clamp-1">Idempotent Stripe webhook processor with automated retry queue.</p>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">Oct 05, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">Nov 25, 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">3</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface tabular-nums">3</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2 min-w-24">
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-muted overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 100%;"></div></div>
+                      <span class="font-label text-label-md text-on-surface tabular-nums">100%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Completed</span></td>
+                  <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <a href="../pm-project-details/PMProjectDetails.html" aria-label="View details" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></a>
+                      <button type="button" onclick="openEditProject(&#39;Billing Webhook Engine&#39;, &#39;Idempotent Stripe webhook processor with automated retry and dead-letter queue.&#39;, &#39;2026-10-05&#39;, &#39;2026-11-25&#39;)" aria-label="Edit project" class="w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i></button>
+                      <button type="button" onclick="document.getElementById(&#39;modal-delete-project&#39;).showModal()" aria-label="Delete project" class="w-8 h-8 rounded text-on-surface-muted hover:text-error hover:bg-error-container inline-flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <dialog id="mobile-nav-drawer" class="m-0 mr-auto h-full max-h-full w-64 bg-primary-navy text-on-primary p-0 backdrop:bg-primary-navy/50">
+    <div class="flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-outline">
+          <span class="font-title text-title-md text-on-primary">MindfulAI Flow</span>
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation menu" class="w-8 h-8 rounded text-outline-strong hover:text-on-primary inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <nav class="p-3 flex flex-col gap-1">
+          <a href="../pm-dashboard/PMDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-outline-strong hover:text-on-primary font-label text-label-lg">Dashboard</a>
+          <a href="../pm-projects/PMProjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">Projects</a>
+          <a href="../pm-tasks/PMTasks.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-outline-strong hover:text-on-primary font-label text-label-lg">Tasks</a>
+          <a href="../pm-team/PMTeam.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-outline-strong hover:text-on-primary font-label text-label-lg">Team</a>
+          <a href="../pm-settings/PMSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-outline-strong hover:text-on-primary font-label text-label-lg">Settings</a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Create / Edit Project Modal -->
+  <dialog id="modal-create-project" class="w-full max-w-lg rounded-lg bg-surface/90 backdrop-blur-xl border border-surface p-0 shadow-2xl backdrop:bg-primary/30 backdrop:backdrop-blur-sm">
+    <form onsubmit="event.preventDefault(); document.getElementById(&#39;modal-create-project&#39;).close();">
+      <header class="flex items-start justify-between gap-4 px-6 py-4 border-b border-outline">
+        <div>
+          <h2 id="project-modal-title" class="font-headline text-headline-sm text-on-surface">Create Project</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Specify project details and delivery dates.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;modal-create-project&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded text-on-surface-muted hover:bg-surface-muted inline-flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </header>
+      <div class="px-6 py-5 flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Project Name</span>
+          <input id="proj-name-input" type="text" required placeholder="e.g., Audit Log Export API" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Description</span>
+          <textarea id="proj-desc-input" rows="3" placeholder="Project scope and goals..." class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue"></textarea>
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Start Date</span>
+            <input id="proj-start-input" type="date" value="2026-12-03" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Due Date</span>
+            <input id="proj-due-input" type="date" value="2027-01-15" class="w-full px-3 py-2 rounded border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-accent-blue">
+          </label>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-surface-subtle border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;modal-create-project&#39;).close()" class="px-4 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-muted">Cancel</button>
+        <button id="project-modal-submit" type="submit" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">Create</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="modal-delete-project" role="alertdialog" class="w-full max-w-md rounded-lg bg-surface/90 backdrop-blur-xl border border-surface p-0 shadow-2xl backdrop:bg-primary/30 backdrop:backdrop-blur-sm">
+    <header class="px-6 py-4 border-b border-outline">
+      <h2 class="font-headline text-headline-sm text-on-surface">Delete Project?</h2>
+    </header>
+    <div class="px-6 py-5">
+      <p class="font-body text-body-md text-on-surface-muted">This permanently removes the project and all associated tasks. This action cannot be undone.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-surface-subtle border-t border-outline">
+      <button type="button" onclick="document.getElementById(&#39;modal-delete-project&#39;).close()" class="px-4 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-muted">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;modal-delete-project&#39;).close()" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90">Delete</button>
+    </footer>
+  </dialog>
+
+  <script>
+    function openEditProject(name, desc, start, due) {
+      document.getElementById('project-modal-title').textContent = 'Edit Project';
+      document.getElementById('project-modal-submit').textContent = 'Save Changes';
+      document.getElementById('proj-name-input').value = name;
+      document.getElementById('proj-desc-input').value = desc;
+      document.getElementById('proj-start-input').value = start;
+      document.getElementById('proj-due-input').value = due;
+      document.getElementById('modal-create-project').showModal();
+    }
+    function filterProjects() {
+      const q = document.getElementById('project-search').value.toLowerCase();
+      const status = document.getElementById('status-filter').value;
+      const due = document.getElementById('due-filter').value;
+      document.querySelectorAll('.project-row').forEach(row => {
+        const matchName = row.dataset.name.toLowerCase().includes(q);
+        const matchStatus = status === 'all' || row.dataset.status === status;
+        const matchDue = due === 'all' || row.dataset.due === due;
+        row.classList.toggle('hidden', !(matchName && matchStatus && matchDue));
+      });
+    }
+  </script>
+
+
+</body></html>
