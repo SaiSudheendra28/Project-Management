@@ -59,16 +59,18 @@ export function DeveloperDashboard() {
     };
   }, [user]);
 
-  const inProgress = tasks.filter((t) => t.status === 'in_progress');
+  const inProgress = tasks.filter((t) => t.status === 'in_progress' && !t.isOverdue);
   const completed = tasks.filter((t) => t.status === 'done');
+  const completionPct =
+    tasks.length > 0 ? Math.round((completed.length / tasks.length) * 100) : 0;
 
   if (loading) {
-    return <div className="text-[14px] text-[#55585E] py-8">Loading dashboard...</div>;
+    return <div className="text-[14px] text-[#B6ACBE] py-8">Loading dashboard...</div>;
   }
 
   if (error) {
     return (
-      <div className="p-4 rounded-[12px] bg-[#FFEDEA] text-[#690005] text-[14px]">
+      <div className="p-4 rounded-[12px] bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/30 text-[14px]">
         {error}
       </div>
     );
@@ -77,70 +79,100 @@ export function DeveloperDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[24px] leading-[32px] font-semibold tracking-tight text-[#0D0E10]">
+        <h1 className="text-[24px] leading-[32px] font-semibold tracking-tight text-[#F5F1F7]">
           Welcome back, {user?.name?.split(' ')[0] ?? 'Developer'}
         </h1>
-        <p className="text-[14px] text-[#55585E] mt-1">
+        <p className="text-[14px] text-[#B6ACBE] mt-1">
           Here is your personal workload and active project summary.
         </p>
       </div>
 
       {/* KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard
-          label="Assigned Tasks"
-          value={tasks.length}
-          subtitle="Total assigned"
-          icon={CheckSquare}
-        />
-        <StatCard
-          label="In Progress"
-          value={inProgress.length}
-          subtitle="Active now"
-          icon={Clock}
-        />
-        <StatCard
-          label="Completed"
-          value={completed.length}
-          subtitle="Completed tasks"
-          icon={CheckCircle2}
-          iconBg="bg-[#ECFDF3] text-[#006D30]"
-          textColor="text-[#006D30]"
-        />
-        <StatCard
-          label="My Projects"
-          value={projects.length}
-          subtitle="Active memberships"
-          icon={FolderKanban}
-        />
+        <Link to="/developer/tasks" className="block hover:opacity-90 transition-opacity">
+          <StatCard
+            label="Assigned Tasks"
+            value={tasks.length}
+            subtitle="Click to view all"
+            icon={CheckSquare}
+          />
+        </Link>
+        <Link
+          to="/developer/tasks?status=in_progress"
+          className="block hover:opacity-90 transition-opacity"
+        >
+          <StatCard
+            label="In Progress"
+            value={inProgress.length}
+            subtitle="Click to view"
+            icon={Clock}
+          />
+        </Link>
+        <Link
+          to="/developer/tasks?status=done"
+          className="block hover:opacity-90 transition-opacity"
+        >
+          <StatCard
+            label="Completed"
+            value={completed.length}
+            subtitle={`${completionPct}% completion`}
+            icon={CheckCircle2}
+            iconBg="bg-[#22C55E]/15 text-[#4ADE80]"
+            textColor="text-[#4ADE80]"
+          />
+        </Link>
+        <Link to="/developer/projects" className="block hover:opacity-90 transition-opacity">
+          <StatCard
+            label="My Projects"
+            value={projects.length}
+            subtitle="Click to view"
+            icon={FolderKanban}
+          />
+        </Link>
+      </div>
+
+      {/* Overall Task Completion Bar */}
+      <div className="bg-[#1D1925] border border-[#292331] rounded-[16px] p-5">
+        <div className="flex items-center justify-between text-[13px] mb-2">
+          <span className="font-medium text-[#F5F1F7]">Overall Task Completion</span>
+          <span className="font-semibold text-[#E5C6DC]">
+            {completed.length} of {tasks.length} completed ({completionPct}%)
+          </span>
+        </div>
+        <div className="h-2 w-full bg-[#292331] rounded-full overflow-hidden">
+          <div
+            className="h-full bg-[#C9A2D0] rounded-full transition-all"
+            style={{ width: `${completionPct}%` }}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* My Tasks */}
-        <div className="lg:col-span-2 bg-[#FFFFFF]/80 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-[16px] p-5">
+        <div className="lg:col-span-2 bg-[#1D1925] border border-[#292331] shadow-sm rounded-[16px] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[16px] font-semibold text-[#0D0E10]">My Priority Tasks</h2>
+            <h2 className="text-[16px] font-semibold text-[#F5F1F7]">My Priority Tasks</h2>
             <Link
               to="/developer/tasks"
-              className="text-[13px] font-medium text-[#55585E] hover:text-[#0D0E10] inline-flex items-center gap-1"
+              className="text-[13px] font-medium text-[#B6ACBE] hover:text-[#F5F1F7] inline-flex items-center gap-1"
             >
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           {tasks.length === 0 ? (
-            <p className="text-[14px] text-[#55585E] py-6">No tasks assigned to you yet.</p>
+            <p className="text-[14px] text-[#B6ACBE] py-6">No tasks assigned to you yet.</p>
           ) : (
             <div className="space-y-3">
               {tasks.slice(0, 5).map((task) => (
                 <Link
                   key={task.id}
                   to={`/developer/tasks/${task.id}`}
-                  className="block p-4 rounded-[12px] bg-[#F5F6F8] hover:bg-[#ECEEEF] border border-[#E2E4E8]/60 transition-colors"
+                  className="block p-4 rounded-[12px] bg-[#17141D] hover:bg-[#1E1A26] border border-[#292331] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-[14px] font-semibold text-[#0D0E10]">{task.title}</h3>
-                      <p className="text-[12px] text-[#686B72] mt-1">
+                      <h3 className="text-[14px] font-semibold text-[#F5F1F7]">{task.title}</h3>
+                      <p className="text-[12px] text-[#B6ACBE] mt-1">
                         {task.projectName} • Priority:{' '}
                         <span className="capitalize">{task.priority}</span>
                       </p>
@@ -154,38 +186,38 @@ export function DeveloperDashboard() {
         </div>
 
         {/* My Projects */}
-        <div className="bg-[#FFFFFF]/80 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-[16px] p-5">
+        <div className="bg-[#1D1925] border border-[#292331] shadow-sm rounded-[16px] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[16px] font-semibold text-[#0D0E10]">My Projects</h2>
+            <h2 className="text-[16px] font-semibold text-[#F5F1F7]">My Projects</h2>
             <Link
               to="/developer/projects"
-              className="text-[13px] font-medium text-[#55585E] hover:text-[#0D0E10] inline-flex items-center gap-1"
+              className="text-[13px] font-medium text-[#B6ACBE] hover:text-[#F5F1F7] inline-flex items-center gap-1"
             >
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           {projects.length === 0 ? (
-            <p className="text-[14px] text-[#55585E] py-6">No active projects.</p>
+            <p className="text-[14px] text-[#B6ACBE] py-6">No active projects.</p>
           ) : (
             <div className="space-y-3">
               {projects.map((project) => (
                 <div
                   key={project.id}
-                  className="p-3.5 rounded-[10px] bg-[#F5F6F8] border border-[#E2E4E8]/60"
+                  className="p-3.5 rounded-[10px] bg-[#17141D] border border-[#292331]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[14px] font-medium text-[#0D0E10] truncate">
+                    <p className="text-[14px] font-medium text-[#F5F1F7] truncate">
                       {project.name}
                     </p>
                     <StatusBadge status={project.status} />
                   </div>
-                  <div className="mt-2 h-1.5 w-full bg-[#E2E4E8] rounded-full overflow-hidden">
+                  <div className="mt-2 h-1.5 w-full bg-[#292331] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0D0E10] rounded-full"
+                      className="h-full bg-[#C9A2D0] rounded-full"
                       style={{ width: `${project.progress}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#686B72] mt-1.5">Due {project.dueDate}</p>
+                  <p className="text-[11px] text-[#B6ACBE] mt-1.5">Due {project.dueDate}</p>
                 </div>
               ))}
             </div>

@@ -4,8 +4,12 @@
  * Public signups always default to 'developer' (enforced by DB trigger).
  */
 
+import { createClient } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import type { User, UserRole } from '@/types';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
+const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
 export interface SignUpCredentials {
   email: string;
@@ -154,6 +158,39 @@ export const authService = {
   },
 
   /**
+   * Create a new developer account from Manager Team Management
+   * without overwriting the currently signed-in manager's session.
+   */
+  createDeveloperAccount: async (credentials: SignUpCredentials): Promise<User> => {
+    const isolatedClient = createClient(supabaseUrl, supabasePublishableKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+
+    const { data, error } = await isolatedClient.auth.signUp({
+      email: credentials.email.trim(),
+      password: credentials.password,
+      options: {
+        data: {
+          name: credentials.name.trim(),
+        },
+      },
+    });
+
+    if (error) throw new Error(error.message);
+    if (!data.user) throw new Error('Failed to create developer account.');
+
+    return {
+      id: data.user.id,
+      email: data.user.email ?? credentials.email.trim(),
+      name: credentials.name.trim(),
+      role: 'developer',
+    };
+  },
+
+  /**
    * List all workspace profiles (for team management and task assignment).
    */
   listProfiles: async (): Promise<User[]> => {
@@ -164,5 +201,58 @@ export const authService = {
 
     if (error) throw new Error(error.message);
     return (data ?? []).map(mapProfileToUser);
+  },
+
+  /**
+   * Add a new team member profile.
+   */
+  createProfile: async (input: {
+    name: string;
+    email: string;
+    role: UserRole;
+  }): Promise<User> => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .insert({
+        id: crypto.randomUUID(),
+        name: input.name.trim(),
+        email: input.email.trim(),
+        role: input.role,
+      })
+      .select('id, email, name, role, avatar_url')
+      .single();
+
+    if (error) throw new Error(error.message);
+    return mapProfileToUser(data);
+  },
+
+  /**
+   * Update an existing team member's profile details.
+   */
+  updateMemberProfile: async (
+    userId: string,
+    updates: { name: string; email: string; role: UserRole }
+  ): Promise<User> => {
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({
+        name: updates.name.trim(),
+        email: updates.email.trim(),
+        role: updates.role,
+      })
+      .eq('id', userId)
+      .select('id, email, name, role, avatar_url')
+      .single();
+
+    if (error) throw new Error(error.message);
+    return mapProfileToUser(data);
+  },
+
+  /**
+   * Remove a team member profile.
+   */
+  deleteProfile: async (userId: string): Promise<void> => {
+    const { error } = await supabase.from('profiles').delete().eq('id', userId);
+    if (error) throw new Error(error.message);
   },
 };

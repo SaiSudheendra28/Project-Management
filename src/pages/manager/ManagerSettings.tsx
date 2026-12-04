@@ -34,27 +34,27 @@ export function ManagerSettings() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-[24px] leading-[32px] font-semibold tracking-tight text-[#0D0E10]">
+        <h1 className="text-[24px] leading-[32px] font-semibold tracking-tight text-[#F5F1F7]">
           Workspace Settings
         </h1>
-        <p className="text-[14px] text-[#55585E] mt-1">
+        <p className="text-[14px] text-[#B6ACBE] mt-1">
           Manage your manager profile details.
         </p>
       </div>
 
       {error && (
-        <div className="p-4 rounded-[12px] bg-[#FFEDEA] text-[#690005] text-[14px]">
+        <div className="p-4 rounded-[12px] bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/30 text-[14px]">
           {error}
         </div>
       )}
 
       <form
         onSubmit={handleSave}
-        className="bg-[#FFFFFF]/80 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-[16px] p-6 space-y-5"
+        className="bg-[#1D1925] border border-[#292331] shadow-sm rounded-[16px] p-6 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[13px] font-medium text-[#0D0E10] mb-1.5">
+            <label className="block text-[13px] font-medium text-[#F5F1F7] mb-1.5">
               Full Name
             </label>
             <input
@@ -62,30 +62,30 @@ export function ManagerSettings() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-[10px] bg-[#F5F6F8] border border-[#E2E4E8] text-[14px] text-[#0D0E10] focus:outline-none focus:border-[#0D0E10]"
+              className="w-full px-3.5 py-2 rounded-[10px] bg-[#17141D] border border-[#292331] text-[14px] text-[#F5F1F7] focus:outline-none focus:border-[#C9A2D0]"
             />
           </div>
           <div>
-            <label className="block text-[13px] font-medium text-[#0D0E10] mb-1.5">
+            <label className="block text-[13px] font-medium text-[#F5F1F7] mb-1.5">
               Email Address
             </label>
             <input
               type="email"
               disabled
               value={user?.email ?? ''}
-              className="w-full px-3.5 py-2 rounded-[10px] bg-[#ECEEEF] border border-[#E2E4E8] text-[14px] text-[#686B72] cursor-not-allowed"
+              className="w-full px-3.5 py-2 rounded-[10px] bg-[#241F2C] border border-[#292331] text-[14px] text-[#B6ACBE] cursor-not-allowed"
             />
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#E2E4E8] flex items-center justify-between">
-          <span className="text-[13px] text-[#006D30] font-medium">
+        <div className="pt-4 border-t border-[#292331] flex items-center justify-between">
+          <span className="text-[13px] text-[#4ADE80] font-medium">
             {saved ? 'Profile updated successfully.' : ''}
           </span>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#0D0E10] text-white text-[13px] font-medium hover:bg-[#27292D] transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#C9A2D0] text-[#0C0A10] text-[13px] font-medium hover:bg-[#D8B4CE] transition-colors disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             {saving ? 'Saving...' : 'Save Changes'}

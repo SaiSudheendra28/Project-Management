@@ -65,18 +65,16 @@ export function ManagerDashboard() {
 
   const activeProjects = projects.filter((p) => p.status === 'Active');
   const openTasks = tasks.filter((t) => t.status !== 'done');
-  const inProgressTasks = tasks.filter((t) => t.status === 'in_progress');
-  const urgentOrOverdueTasks = tasks.filter(
-    (t) => t.isOverdue || t.priority === 'urgent' || t.priority === 'high'
-  );
+  const inProgressTasks = tasks.filter((t) => t.status === 'in_progress' && !t.isOverdue);
+  const overdueTasks = tasks.filter((t) => t.isOverdue);
 
   if (loading) {
-    return <div className="text-[14px] text-[#55585E] py-8">Loading dashboard...</div>;
+    return <div className="text-[14px] text-[#B6ACBE] py-8">Loading dashboard...</div>;
   }
 
   if (error) {
     return (
-      <div className="p-4 rounded-[12px] bg-[#FFEDEA] text-[#690005] text-[14px]">
+      <div className="p-4 rounded-[12px] bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/30 text-[14px]">
         {error}
       </div>
     );
@@ -87,17 +85,17 @@ export function ManagerDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-[24px] leading-[32px] font-semibold tracking-tight text-[#0D0E10]">
+          <h1 className="text-[24px] leading-[32px] font-semibold tracking-tight text-[#F5F1F7]">
             Manager Dashboard
           </h1>
-          <p className="text-[14px] text-[#55585E] mt-1">
+          <p className="text-[14px] text-[#B6ACBE] mt-1">
             Overview of active projects, team workload, and delivery milestones.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <Link
             to="/manager/projects"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#0D0E10] text-white text-[13px] font-medium hover:bg-[#27292D] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#C9A2D0] text-[#0C0A10] text-[13px] font-medium hover:bg-[#D8B4CE] transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Project
@@ -119,65 +117,69 @@ export function ManagerDashboard() {
           subtitle="Across all projects"
           icon={CheckSquare}
         />
-        <StatCard
-          label="In Progress"
-          value={inProgressTasks.length}
-          subtitle="Currently active"
-          icon={Clock}
-        />
-        <StatCard
-          label="High Priority / Overdue"
-          value={urgentOrOverdueTasks.length}
-          subtitle="Needs attention"
-          icon={AlertCircle}
-          iconBg="bg-[#FFEDEA] text-[#B91C1C]"
-          textColor="text-[#B91C1C]"
-        />
+        <Link to="/manager/tasks?status=in_progress" className="block hover:opacity-90 transition-opacity">
+          <StatCard
+            label="In Progress"
+            value={inProgressTasks.length}
+            subtitle="Click to view"
+            icon={Clock}
+          />
+        </Link>
+        <Link to="/manager/tasks?status=overdue" className="block hover:opacity-90 transition-opacity">
+          <StatCard
+            label="Overdue"
+            value={overdueTasks.length}
+            subtitle="Click to view"
+            icon={AlertCircle}
+            iconBg="bg-[#EF4444]/15 text-[#F87171]"
+            textColor="text-[#F87171]"
+          />
+        </Link>
       </div>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Active Projects */}
-        <div className="lg:col-span-2 bg-[#FFFFFF]/80 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-[16px] p-5">
+        <div className="lg:col-span-2 bg-[#1D1925] border border-[#292331] shadow-sm rounded-[16px] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[16px] font-semibold text-[#0D0E10]">Active Projects</h2>
+            <h2 className="text-[16px] font-semibold text-[#F5F1F7]">Active Projects</h2>
             <Link
               to="/manager/projects"
-              className="text-[13px] font-medium text-[#55585E] hover:text-[#0D0E10] inline-flex items-center gap-1"
+              className="text-[13px] font-medium text-[#B6ACBE] hover:text-[#F5F1F7] inline-flex items-center gap-1"
             >
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           {projects.length === 0 ? (
-            <p className="text-[14px] text-[#55585E] py-6">No projects created yet.</p>
+            <p className="text-[14px] text-[#B6ACBE] py-6">No projects created yet.</p>
           ) : (
             <div className="space-y-3">
-              {projects.slice(0, 4).map((project) => (
+              {activeProjects.slice(0, 6).map((project) => (
                 <Link
                   key={project.id}
                   to={`/manager/projects/${project.id}`}
-                  className="block p-4 rounded-[12px] bg-[#F5F6F8] hover:bg-[#ECEEEF] border border-[#E2E4E8]/60 transition-colors"
+                  className="block p-4 rounded-[12px] bg-[#17141D] hover:bg-[#1E1A26] border border-[#292331] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-semibold text-[#0D0E10] truncate">
+                      <h3 className="text-[14px] font-semibold text-[#F5F1F7] truncate">
                         {project.name}
                       </h3>
-                      <p className="text-[13px] text-[#55585E] line-clamp-1 mt-0.5">
+                      <p className="text-[13px] text-[#B6ACBE] line-clamp-1 mt-0.5">
                         {project.description || 'No description'}
                       </p>
                     </div>
                     <StatusBadge status={project.status} />
                   </div>
-                  <div className="mt-3 flex items-center justify-between text-[12px] text-[#686B72]">
+                  <div className="mt-3 flex items-center justify-between text-[12px] text-[#B6ACBE]">
                     <span>
                       {project.completedTasks}/{project.totalTasks} tasks completed
                     </span>
                     <span>Due {project.dueDate}</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full bg-[#E2E4E8] rounded-full overflow-hidden">
+                  <div className="mt-2 h-1.5 w-full bg-[#292331] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0D0E10] rounded-full"
+                      className="h-full bg-[#C9A2D0] rounded-full"
                       style={{ width: `${project.progress}%` }}
                     />
                   </div>
@@ -188,33 +190,33 @@ export function ManagerDashboard() {
         </div>
 
         {/* Recent Tasks */}
-        <div className="bg-[#FFFFFF]/80 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-[16px] p-5">
+        <div className="bg-[#1D1925] border border-[#292331] shadow-sm rounded-[16px] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[16px] font-semibold text-[#0D0E10]">Recent Tasks</h2>
+            <h2 className="text-[16px] font-semibold text-[#F5F1F7]">Recent Tasks</h2>
             <Link
               to="/manager/tasks"
-              className="text-[13px] font-medium text-[#55585E] hover:text-[#0D0E10] inline-flex items-center gap-1"
+              className="text-[13px] font-medium text-[#B6ACBE] hover:text-[#F5F1F7] inline-flex items-center gap-1"
             >
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           {tasks.length === 0 ? (
-            <p className="text-[14px] text-[#55585E] py-6">No tasks created yet.</p>
+            <p className="text-[14px] text-[#B6ACBE] py-6">No tasks created yet.</p>
           ) : (
             <div className="space-y-3">
               {tasks.slice(0, 5).map((task) => (
                 <Link
                   key={task.id}
                   to={`/manager/tasks/${task.id}`}
-                  className="block p-3 rounded-[10px] bg-[#F5F6F8] hover:bg-[#ECEEEF] transition-colors"
+                  className="block p-3 rounded-[10px] bg-[#17141D] hover:bg-[#1E1A26] transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-[13px] font-medium text-[#0D0E10] line-clamp-1">
+                    <p className="text-[13px] font-medium text-[#F5F1F7] line-clamp-1">
                       {task.title}
                     </p>
                     <StatusBadge status={mapTaskStatus(task.status, task.isOverdue)} />
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[12px] text-[#686B72]">
+                  <div className="mt-2 flex items-center justify-between text-[12px] text-[#B6ACBE]">
                     <span>{task.projectName}</span>
                     <span>{task.assigneeName}</span>
                   </div>

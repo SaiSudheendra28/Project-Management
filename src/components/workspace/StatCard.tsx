@@ -17,7 +17,7 @@ interface StatCardProps {
   className?: string
 }
 
-const defaultIconBg = 'bg-[#F2F3F5] text-[#0D0E10]'
+const defaultIconBg = 'bg-[#241F2C] text-[#D8B4CE]'
 
 export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
   ({ label, value, subtitle, icon: Icon, iconBg, textColor, className }, ref) => {
@@ -25,16 +25,16 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
       <div
         ref={ref}
         className={
-          'h-full bg-[#FFFFFF]/75 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-md p-5 flex flex-col justify-between gap-2 ' +
+          'h-full bg-[#1D1925] border border-[#292331] shadow-[0_8px_30px_rgba(0,0,0,0.35)] rounded-[16px] p-5 flex flex-col justify-between gap-2 ' +
           (className ?? '')
         }
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] leading-[16px] font-medium text-[#55585E]">
+          <span className="text-[13px] leading-[16px] font-medium text-[#B6ACBE]">
             {label}
           </span>
           {Icon && (
-            <span className={`w-8 h-8 rounded inline-flex items-center justify-center ${iconBg ?? defaultIconBg}`}>
+            <span className={`w-8 h-8 rounded-lg inline-flex items-center justify-center ${iconBg ?? defaultIconBg}`}>
               <Icon className="w-4 h-4" />
             </span>
           )}
@@ -42,14 +42,14 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         <div className="flex items-center justify-between gap-2">
           <p
             className={
-              'text-[20px] leading-[28px] font-semibold tabular-nums ' +
-              (textColor ?? 'text-[#0D0E10]')
+              'text-[22px] leading-[28px] font-semibold tabular-nums ' +
+              (textColor ?? 'text-[#F5F1F7]')
             }
           >
             {value}
           </p>
           {subtitle && (
-            <span className="text-[13px] leading-[16px] text-[#55585E]">
+            <span className="text-[13px] leading-[16px] text-[#B6ACBE]">
               {subtitle}
             </span>
           )}

@@ -8,11 +8,11 @@
 type StatusVariant = 'Active' | 'Completed' | 'Pending' | 'In Progress' | 'Overdue' | string
 
 const variantStyles: Record<string, string> = {
-  Active: 'bg-[#ECEEEF] text-[#0D0E10]',
-  Completed: 'bg-[#ECFDF3] text-[#003916]',
-  Pending: 'bg-[#E8EAED] text-[#55585E]',
-  'In Progress': 'bg-[#ECEEEF] text-[#27292D]',
-  Overdue: 'bg-[#FFEDEA] text-[#690005]',
+  Active: 'bg-[#C9A2D0]/20 text-[#E5C6DC] border border-[#C9A2D0]/30',
+  Completed: 'bg-[#22C55E]/15 text-[#4ADE80] border border-[#22C55E]/30',
+  Pending: 'bg-[#292331] text-[#B6ACBE] border border-[#3B3447]',
+  'In Progress': 'bg-[#38BDF8]/15 text-[#7DD3FC] border border-[#38BDF8]/30',
+  Overdue: 'bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/30',
 }
 
 export function StatusBadge({

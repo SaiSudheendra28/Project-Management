@@ -68,7 +68,7 @@ export function DeveloperTaskDetails() {
   };
 
   if (loading) {
-    return <div className="text-[14px] text-[#55585E] py-8">Loading task details...</div>;
+    return <div className="text-[14px] text-[#B6ACBE] py-8">Loading task details...</div>;
   }
 
   if (error || !task) {
@@ -76,12 +76,12 @@ export function DeveloperTaskDetails() {
       <div className="space-y-4">
         <Link
           to="/developer/tasks"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#55585E] hover:text-[#0D0E10]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B6ACBE] hover:text-[#F5F1F7]"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to My Tasks
         </Link>
-        <div className="p-4 rounded-[12px] bg-[#FFEDEA] text-[#690005] text-[14px]">
+        <div className="p-4 rounded-[12px] bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/30 text-[14px]">
           {error ?? 'Task not found.'}
         </div>
       </div>
@@ -92,22 +92,22 @@ export function DeveloperTaskDetails() {
     <div className="space-y-6 max-w-4xl">
       <Link
         to="/developer/tasks"
-        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#55585E] hover:text-[#0D0E10]"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B6ACBE] hover:text-[#F5F1F7]"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to My Tasks
       </Link>
 
-      <div className="bg-[#FFFFFF]/80 backdrop-blur-md border border-[#FFFFFF] shadow-sm rounded-[16px] p-6 space-y-6">
+      <div className="bg-[#1D1925] border border-[#292331] shadow-sm rounded-[16px] p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-[22px] leading-[28px] font-semibold text-[#0D0E10]">
+              <h1 className="text-[22px] leading-[28px] font-semibold text-[#F5F1F7]">
                 {task.title}
               </h1>
               <StatusBadge status={mapTaskStatus(task.status, task.isOverdue)} />
             </div>
-            <p className="text-[14px] text-[#55585E]">
+            <p className="text-[14px] text-[#B6ACBE]">
               {task.description ?? 'No description provided for this task.'}
             </p>
           </div>
@@ -116,7 +116,7 @@ export function DeveloperTaskDetails() {
             value={task.status}
             disabled={updating}
             onChange={(e) => handleStatusChange(e.target.value as Task['status'])}
-            className="px-3 py-2 rounded-[10px] bg-[#F5F6F8] border border-[#E2E4E8] text-[13px] font-medium text-[#0D0E10] focus:outline-none focus:border-[#0D0E10]"
+            className="px-3 py-2 rounded-[10px] bg-[#17141D] border border-[#292331] text-[13px] font-medium text-[#F5F1F7] focus:outline-none focus:border-[#C9A2D0]"
           >
             <option value="todo">To Do</option>
             <option value="in_progress">In Progress</option>
@@ -125,26 +125,26 @@ export function DeveloperTaskDetails() {
           </select>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#E2E4E8]">
-          <div className="p-3 rounded-[10px] bg-[#F5F6F8]">
-            <span className="text-[12px] text-[#686B72] flex items-center gap-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#292331]">
+          <div className="p-3 rounded-[10px] bg-[#17141D]">
+            <span className="text-[12px] text-[#B6ACBE] flex items-center gap-1.5">
               <FolderKanban className="w-3.5 h-3.5" /> Project
             </span>
-            <p className="text-[14px] font-medium text-[#0D0E10] mt-1">{task.projectName}</p>
+            <p className="text-[14px] font-medium text-[#F5F1F7] mt-1">{task.projectName}</p>
           </div>
-          <div className="p-3 rounded-[10px] bg-[#F5F6F8]">
-            <span className="text-[12px] text-[#686B72] flex items-center gap-1.5">
+          <div className="p-3 rounded-[10px] bg-[#17141D]">
+            <span className="text-[12px] text-[#B6ACBE] flex items-center gap-1.5">
               <Flag className="w-3.5 h-3.5" /> Priority
             </span>
-            <p className="text-[14px] font-medium text-[#0D0E10] mt-1 capitalize">
+            <p className="text-[14px] font-medium text-[#F5F1F7] mt-1 capitalize">
               {task.priority}
             </p>
           </div>
-          <div className="p-3 rounded-[10px] bg-[#F5F6F8]">
-            <span className="text-[12px] text-[#686B72] flex items-center gap-1.5">
+          <div className="p-3 rounded-[10px] bg-[#17141D]">
+            <span className="text-[12px] text-[#B6ACBE] flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" /> Due Date
             </span>
-            <p className="text-[14px] font-medium text-[#0D0E10] mt-1">
+            <p className="text-[14px] font-medium text-[#F5F1F7] mt-1">
               {task.dueDate ?? 'Not set'}
             </p>
           </div>

@@ -26,6 +26,7 @@ import { DeveloperTasks } from '@/pages/developer/DeveloperTasks';
 import { DeveloperTaskDetails } from '@/pages/developer/DeveloperTaskDetails';
 import { DeveloperProjects } from '@/pages/developer/DeveloperProjects';
 import { DeveloperSettings } from '@/pages/developer/DeveloperSettings';
+import { MessagesPage } from '@/pages/shared/MessagesPage';
 
 const router = createBrowserRouter([
   // Public auth routes
@@ -54,6 +55,7 @@ const router = createBrowserRouter([
           { path: 'tasks', element: <ManagerTasks /> },
           { path: 'tasks/:taskId', element: <ManagerTaskDetails /> },
           { path: 'team', element: <ManagerTeam /> },
+          { path: 'messages', element: <MessagesPage /> },
           { path: 'settings', element: <ManagerSettings /> },
         ],
       },
@@ -72,6 +74,7 @@ const router = createBrowserRouter([
           { path: 'tasks', element: <DeveloperTasks /> },
           { path: 'tasks/:taskId', element: <DeveloperTaskDetails /> },
           { path: 'projects', element: <DeveloperProjects /> },
+          { path: 'messages', element: <MessagesPage /> },
           { path: 'settings', element: <DeveloperSettings /> },
         ],
       },
